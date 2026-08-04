@@ -14,12 +14,13 @@
       --accent: #FF8533;
       --accent-dark: #CC5200;
       --accent-light: #FFF3E6;
-      --gold: #d4af37;
-      --dark: #1a0a00;
+      --gold: #FF6600;
+      --dark: #111111;
       --light: #f8f9fa;
       --text: #333;
       --text-light: #666;
-      --gradient: linear-gradient(135deg, #B34700 0%, #FF6600 50%, #FF8533 100%);
+      --bg: #111111;
+      --gradient: linear-gradient(135deg, #CC5200 0%, #FF6600 50%, #FF8533 100%);
       --gradient-accent: linear-gradient(135deg, #FF6600 0%, #FF8533 100%);
     }
     
@@ -28,7 +29,7 @@
       font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow: hidden;
-      background: #120800;
+      background: var(--bg);
     }
     
     /* Full-screen slide container */
@@ -130,14 +131,14 @@
       text-align: center;
       line-height: 1.8;
       padding: 16px 32px;
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      border: 1px solid rgba(255, 102, 0, 0.3);
       border-radius: 12px;
-      background: rgba(212, 175, 55, 0.05);
+      background: rgba(255, 102, 0, 0.05);
     }
     
     /* Slide 2: Problem */
     .slide-problem {
-      background: linear-gradient(180deg, #120800 0%, #6B2D00 100%);
+      background: var(--bg);
     }
     
     .problem-grid {
@@ -176,7 +177,7 @@
     
     /* Slide 3: Solution */
     .slide-solution {
-      background: var(--gradient);
+      background: var(--bg);
     }
     
     .solution-badge {
@@ -245,7 +246,7 @@
     
     /* Slide 4: For Brand Owners */
     .slide-buyer {
-      background: linear-gradient(135deg, #CC5200 0%, #FF6600 50%, #FF8533 100%);
+      background: var(--bg);
     }
     
     .buyer-benefits {
@@ -268,7 +269,7 @@
     .benefit-icon {
       width: 40px;
       height: 40px;
-      background: rgba(212, 175, 55, 0.2);
+      background: rgba(255, 102, 0, 0.2);
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -290,7 +291,7 @@
     
     /* Slide 5: For Suppliers */
     .slide-supplier {
-      background: linear-gradient(135deg, #B34700 0%, #FF6600 50%, #FF8533 100%);
+      background: var(--bg);
     }
     
     .supplier-benefits {
@@ -329,7 +330,7 @@
     
     /* Slide 6: Platform Features */
     .slide-features {
-      background: var(--gradient);
+      background: var(--bg);
     }
     
     .features-list {
@@ -371,7 +372,7 @@
     
     /* Slide 7: How it works */
     .slide-process {
-      background: linear-gradient(180deg, #8B3A00 0%, #FF6600 100%);
+      background: var(--bg);
     }
     
     .process-steps {
@@ -404,7 +405,7 @@
     .step-dot {
       width: 40px;
       height: 40px;
-      background: #120800;
+      background: var(--bg);
       border: 2px solid var(--primary);
       border-radius: 50%;
       display: flex;
@@ -435,7 +436,7 @@
     
     /* Slide 8: Stats / Trust */
     .slide-trust {
-      background: var(--gradient);
+      background: var(--bg);
     }
     
     .stats-grid {
@@ -483,8 +484,8 @@
     .trust-badge-icon {
       width: 48px;
       height: 48px;
-      background: rgba(212, 175, 55, 0.15);
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(255, 102, 0, 0.15);
+      border: 1px solid rgba(255, 102, 0, 0.3);
       border-radius: 12px;
       display: flex;
       align-items: center;
@@ -499,7 +500,7 @@
     
     /* Slide 9: CTA */
     .slide-cta {
-      background: var(--gradient);
+      background: var(--bg);
     }
     
     .cta-card {
