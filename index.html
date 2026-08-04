@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>异采 YiCai · 化妆品供应链合伙人</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --primary: #1a1a2e;
+      --accent: #e94560;
+      --accent-light: #ff6b6b;
+      --gold: #d4af37;
+      --dark: #0f0f1a;
+      --light: #f8f9fa;
+      --text: #333;
+      --text-light: #666;
+      --gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      --gradient-accent: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+    }
+    
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      background: var(--dark);
+    }
+    
+    /* Full-screen slide container */
+    .slides-container {
+      height: 100vh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .slide {
+      height: 100vh;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Background patterns */
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      opacity: 0.03;
+      background-image: 
+        radial-gradient(circle at 25% 25%, white 1px, transparent 1px),
+        radial-gradient(circle at 75% 75%, white 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+    }
+    
+    /* Typography */
+    .slide-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: white;
+      text-align: center;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    
+    .slide-subtitle {
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+    
+    /* Slide 1: Cover */
+    .slide-cover {
+      background: var(--gradient);
+    }
+    
+    .logo {
+      width: 100px;
+      height: 100px;
+      background: var(--gradient-accent);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 60px rgba(233, 69, 96, 0.3);
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .cover-title {
+      font-size: 42px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+    
+    .cover-en {
+      font-size: 18px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 4px;
+      margin-bottom: 32px;
+    }
+    
+    .cover-tagline {
+      font-size: 18px;
+      color: var(--gold);
+      text-align: center;
+      line-height: 1.8;
+      padding: 16px 32px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.05);
+    }
+    
+    /* Slide 2: Problem */
+    .slide-problem {
+      background: linear-gradient(180deg, var(--dark) 0%, #1a1a2e 100%);
+    }
+    
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 400px;
+      margin-top: 24px;
+    }
+    
+    .problem-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    
+    .problem-icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+    
+    .problem-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 8px;
+    }
+    
+    .problem-desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.5;
+    }
+    
+    /* Slide 3: Solution */
+    .slide-solution {
+      background: var(--gradient);
+    }
+    
+    .solution-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(233, 69, 96, 0.15);
+      border: 1px solid rgba(233, 69, 96, 0.3);
+      border-radius: 20px;
+      padding: 8px 20px;
+      margin-bottom: 24px;
+    }
+    
+    .solution-badge span {
+      color: var(--accent-light);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    .solution-points {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 360px;
+    }
+    
+    .solution-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+    
+    .solution-num {
+      width: 32px;
+      height: 32px;
+      background: var(--gradient-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+    
+    .solution-text {
+      flex: 1;
+    }
+    
+    .solution-text h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 4px;
+    }
+    
+    .solution-text p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.5;
+    }
+    
+    /* Slide 4: For Brand Owners */
+    .slide-buyer {
+      background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+    }
+    
+    .buyer-benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 360px;
+      margin-top: 24px;
+    }
+    
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    
+    .benefit-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(212, 175, 55, 0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    
+    .benefit-text h5 {
+      font-size: 15px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 2px;
+    }
+    
+    .benefit-text p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+    }
+    
+    /* Slide 5: For Suppliers */
+    .slide-supplier {
+      background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+    }
+    
+    .supplier-benefits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 360px;
+      margin-top: 24px;
+    }
+    
+    .supplier-benefit {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    
+    .supplier-benefit-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    
+    .supplier-benefit h5 {
+      font-size: 14px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 6px;
+    }
+    
+    .supplier-benefit p {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.4;
+    }
+    
+    /* Slide 6: Platform Features */
+    .slide-features {
+      background: var(--gradient);
+    }
+    
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 360px;
+      margin-top: 24px;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      border-left: 3px solid var(--accent);
+    }
+    
+    .feature-icon {
+      font-size: 22px;
+    }
+    
+    .feature-text {
+      flex: 1;
+    }
+    
+    .feature-text h5 {
+      font-size: 15px;
+      font-weight: 600;
+      color: white;
+    }
+    
+    .feature-text p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+    }
+    
+    /* Slide 7: How it works */
+    .slide-process {
+      background: linear-gradient(180deg, #16213e 0%, var(--dark) 100%);
+    }
+    
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 320px;
+      margin-top: 24px;
+      position: relative;
+    }
+    
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      bottom: 20px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent) 0%, rgba(233, 69, 96, 0.2) 100%);
+    }
+    
+    .process-step {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 14px 0;
+      position: relative;
+    }
+    
+    .step-dot {
+      width: 40px;
+      height: 40px;
+      background: var(--dark);
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      z-index: 1;
+      flex-shrink: 0;
+    }
+    
+    .step-content {
+      flex: 1;
+    }
+    
+    .step-content h5 {
+      font-size: 15px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 2px;
+    }
+    
+    .step-content p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+    }
+    
+    /* Slide 8: Stats / Trust */
+    .slide-trust {
+      background: var(--gradient);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 340px;
+      margin-top: 24px;
+    }
+    
+    .stat-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent-light);
+      margin-bottom: 4px;
+    }
+    
+    .stat-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+    }
+    
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    
+    .trust-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .trust-badge-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    
+    .trust-badge span {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+    }
+    
+    /* Slide 9: CTA */
+    .slide-cta {
+      background: var(--gradient);
+    }
+    
+    .cta-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      max-width: 340px;
+    }
+    
+    .cta-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 8px;
+    }
+    
+    .cta-subtitle {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 24px;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 24px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+    
+    .cta-btn-primary {
+      background: var(--gradient-accent);
+      color: white;
+    }
+    
+    .cta-btn-secondary {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+    }
+    
+    .cta-contact {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .cta-contact p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+    
+    .cta-contact a {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: bounce 2s infinite;
+    }
+    
+    .scroll-indicator span {
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+    }
+    
+    .scroll-arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 2px solid rgba(255,255,255,0.4);
+      border-bottom: 2px solid rgba(255,255,255,0.4);
+      transform: rotate(45deg);
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-8px); }
+      60% { transform: translateX(-50%) translateY(-4px); }
+    }
+    
+    /* Responsive */
+    @media (max-height: 700px) {
+      .slide-title { font-size: 28px; }
+      .cover-title { font-size: 36px; }
+      .slide { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="slides-container">
+  
+  <!-- Slide 1: Cover -->
+  <section class="slide slide-cover">
+    <div class="logo">异</div>
+    <h1 class="cover-title">异采 YiCai</h1>
+    <p class="cover-en">SUPPLY CHAIN PARTNER</p>
+    <div class="cover-tagline">
+      化妆品新锐品牌方的<br><strong>供应链合伙人</strong>
+    </div>
+    <div class="scroll-indicator">
+      <span>上滑探索</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- Slide 2: Problem -->
+  <section class="slide slide-problem">
+    <h2 class="slide-title">化妆品供应链的困局</h2>
+    <p class="slide-subtitle">万亿市场背后，品牌方与供应商都在挣扎</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">🔍</div>
+        <div class="problem-title">找厂难</div>
+        <div class="problem-desc">5000+工厂分散各地<br>不知哪家靠谱</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">💸</div>
+        <div class="problem-title">试错贵</div>
+        <div class="problem-desc">一次踩坑10-30万<br>错过上市窗口</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📋</div>
+        <div class="problem-title">合规严</div>
+        <div class="problem-desc">备案耗时1-3月<br>成本3000-8000/SKU</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">⏰</div>
+        <div class="problem-title">时间紧</div>
+        <div class="problem-desc">爆款窗口仅3-6月<br>晚一步就出局</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Solution -->
+  <section class="slide slide-solution">
+    <div class="solution-badge">
+      <span>✨ 异采的解决方案</span>
+    </div>
+    <h2 class="slide-title">从选厂到交付<br>全程托管</h2>
+    <p class="slide-subtitle">不是信息平台，是真正的服务提供商</p>
+    <div class="solution-points">
+      <div class="solution-point">
+        <div class="solution-num">1</div>
+        <div class="solution-text">
+          <h4>能力替代</h4>
+          <p>你不需要懂供应链，我们就是你的供应链部门</p>
+        </div>
+      </div>
+      <div class="solution-point">
+        <div class="solution-num">2</div>
+        <div class="solution-text">
+          <h4>全程负责</h4>
+          <p>需求诊断→供应商匹配→报价比较→订单跟踪→交付验收</p>
+        </div>
+      </div>
+      <div class="solution-point">
+        <div class="solution-num">3</div>
+        <div class="solution-text">
+          <h4>结果导向</h4>
+          <p>我们卖的不是信息，是能力和结果</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: For Brand Owners -->
+  <section class="slide slide-buyer">
+    <h2 class="slide-title">品牌方，你将获得</h2>
+    <p class="slide-subtitle">专注品牌与营销，供应链交给我们</p>
+    <div class="buyer-benefits">
+      <div class="benefit-item">
+        <div class="benefit-icon">🏭</div>
+        <div class="benefit-text">
+          <h5>精准匹配优质工厂</h5>
+          <p>500+认证供应商，按品类/地区/能力智能推荐</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">💰</div>
+        <div class="benefit-text">
+          <h5>透明报价与比价</h5>
+          <p>多家报价一目了然，告别信息不对称</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">📊</div>
+        <div class="benefit-text">
+          <h5>全流程可视化管理</h5>
+          <p>订单进度实时跟踪，关键节点自动提醒</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🛡️</div>
+        <div class="benefit-text">
+          <h5>合规备案一站式</h5>
+          <p>专业团队代办，节省时间与试错成本</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: For Suppliers -->
+  <section class="slide slide-supplier">
+    <h2 class="slide-title">供应商，你将获得</h2>
+    <p class="slide-subtitle">稳定订单来源，降低获客成本</p>
+    <div class="supplier-benefits">
+      <div class="supplier-benefit">
+        <div class="supplier-benefit-icon">📈</div>
+        <h5>精准获客</h5>
+        <p>品牌方需求智能匹配<br>告别无效推广</p>
+      </div>
+      <div class="supplier-benefit">
+        <div class="supplier-benefit-icon">💼</div>
+        <h5>优质客户</h5>
+        <p>平台筛选认证客户<br>降低服务成本</p>
+      </div>
+      <div class="supplier-benefit">
+        <div class="supplier-benefit-icon">🤝</div>
+        <h5>长期合作</h5>
+        <p>建立稳定客户关系<br>告别一次性订单</p>
+      </div>
+      <div class="supplier-benefit">
+        <div class="supplier-benefit-icon">🏆</div>
+        <h5>品牌背书</h5>
+        <p>平台认证与推荐<br>提升行业影响力</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Platform Features -->
+  <section class="slide slide-features">
+    <h2 class="slide-title">平台核心能力</h2>
+    <p class="slide-subtitle">数字化赋能，让供应链更简单</p>
+    <div class="features-list">
+      <div class="feature-item">
+        <div class="feature-icon">🔍</div>
+        <div class="feature-text">
+          <h5>智能供应商发现</h5>
+          <p>多维度搜索筛选，精准匹配需求</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💬</div>
+        <div class="feature-text">
+          <h5>在线询盘与报价</h5>
+          <p>实时沟通，快速响应，高效比价</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📦</div>
+        <div class="feature-text">
+          <h5>订单全流程管理</h5>
+          <p>从下单到交付，每个节点清晰可见</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">⭐</div>
+        <div class="feature-text">
+          <h5>信用评价体系</h5>
+          <p>真实交易数据，构建信任基础</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: How it works -->
+  <section class="slide slide-process">
+    <h2 class="slide-title">合作流程</h2>
+    <p class="slide-subtitle">简单四步，开启高效供应链</p>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-dot">1</div>
+        <div class="step-content">
+          <h5>发布需求</h5>
+          <p>描述你的产品需求，我们帮你梳理</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-dot">2</div>
+        <div class="step-content">
+          <h5>匹配推荐</h5>
+          <p>智能匹配3-5家优质供应商</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-dot">3</div>
+        <div class="step-content">
+          <h5>比价下单</h5>
+          <p>透明报价对比，选择最优方案</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-dot">4</div>
+        <div class="step-content">
+          <h5>交付验收</h5>
+          <p>全程跟踪，质量保障，满意收货</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Trust -->
+  <section class="slide slide-trust">
+    <h2 class="slide-title">为什么选择异采</h2>
+    <p class="slide-subtitle">专业团队 + 数字化平台 + 行业资源</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">认证供应商</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">10年+</div>
+        <div class="stat-label">团队行业经验</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">客户满意度</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">50%</div>
+        <div class="stat-label">成本节省</div>
+      </div>
+    </div>
+    <div class="trust-badges">
+      <div class="trust-badge">
+        <div class="trust-badge-icon">🔒</div>
+        <span>交易保障</span>
+      </div>
+      <div class="trust-badge">
+        <div class="trust-badge-icon">✅</div>
+        <span>资质认证</span>
+      </div>
+      <div class="trust-badge">
+        <div class="trust-badge-icon">🏅</div>
+        <span>品质保证</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: CTA -->
+  <section class="slide slide-cta">
+    <div class="cta-card">
+      <h2 class="cta-title">加入异采</h2>
+      <p class="cta-subtitle">开启高效供应链新时代</p>
+      <div class="cta-buttons">
+        <a href="https://zxiaoran-hub.github.io/yicai-buyer-app/" class="cta-btn cta-btn-primary">
+          🏢 我是品牌方，立即入驻
+        </a>
+        <a href="https://zxiaoran-hub.github.io/yicai-supplier/" class="cta-btn cta-btn-secondary">
+          🏭 我是供应商，立即入驻
+        </a>
+      </div>
+      <div class="cta-contact">
+        <p>咨询热线 / 微信</p>
+        <a href="tel:19521491707">195 2149 1707</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // Smooth scroll for better UX
+  document.querySelector('.slides-container').addEventListener('wheel', function(e) {
+    e.preventDefault();
+    const slides = document.querySelectorAll('.slide');
+    const currentSlide = Math.round(this.scrollTop / window.innerHeight);
+    
+    if (e.deltaY > 0 && currentSlide < slides.length - 1) {
+      slides[currentSlide + 1].scrollIntoView({ behavior: 'smooth' });
+    } else if (e.deltaY < 0 && currentSlide > 0) {
+      slides[currentSlide - 1].scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { passive: false });
+</script>
+
+</body>
+</html>
